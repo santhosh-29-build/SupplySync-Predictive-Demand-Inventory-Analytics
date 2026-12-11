@@ -10,6 +10,7 @@ def split_features_target(df):
 
     return X, y
 
+
 def create_preprocessor(X):
 
     categorical_features = X.select_dtypes(
@@ -36,3 +37,8 @@ def create_preprocessor(X):
     )
 
     return preprocessor
+
+
+def split_dataset(X,y):
+    X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42, stratify=y)
+    return X_train, X_test, y_train, y_test

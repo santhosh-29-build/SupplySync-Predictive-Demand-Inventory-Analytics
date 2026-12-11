@@ -1,20 +1,26 @@
 
 from src.data.data_loader import load_data
 from src.preprocessing.cleaning import clean_data
-from src.preprocessing.cleaning import clean_data
-from src.preprocessing.feature_engineering import split_features_target
+from src.preprocessing.feature_engineering import (split_features_target,split_dataset)
 
-df = load_data()
+if __name__ == "__main__":
 
-cleaned_df = clean_data(df)
+    df = load_data()
 
-X, y = split_features_target(cleaned_df)
+    cleaned_df = clean_data(df)
 
-print("Features shape:", X.shape)
-print("Target shape:", y.shape)
+    X, y = split_features_target(cleaned_df)
 
-print("\nFeature columns:")
-print(X.columns.tolist())
+    X_train, X_test, y_train, y_test = split_dataset(X, y)
 
-print("\nTarget distribution:")
-print(y.value_counts())
+    print("Training features:", X_train.shape)
+    print("Testing features:", X_test.shape)
+
+    print("Training target:", y_train.shape)
+    print("Testing target:", y_test.shape)
+
+    print("\nTraining target distribution:")
+    print(y_train.value_counts())
+
+    print("\nTesting target distribution:")
+    print(y_test.value_counts())
